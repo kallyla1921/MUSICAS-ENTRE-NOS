@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7776d8">
+  <meta name="description" content="Músicas entre nós — um jogo de lembranças, músicas e sentimentos.">
+
+  <title>Músicas entre nós ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="jogo.css">
+</head>
+
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">♫</span>
+      músicas entre nós
+    </a>
+
+    <div class="top-actions">
+      <span class="progress-label" id="progressLabel">
+        0 de 8 músicas descobertas
+      </span>
+
+      <button class="sound-toggle" id="resetButton" title="Recomeçar jogo">
+        ↻
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- TELA INICIAL -->
+
+    <section class="hero" id="homeScreen">
+
+      <div class="hero-copy">
+
+        <span class="eyebrow">
+          <span class="sparkle">✦</span>
+          uma playlist, duas histórias
+        </span>
+
+        <h1>
+          Tem músicas que<br>
+          parecem <em>falar por nós.</em>
+        </h1>
+
+        <p class="hero-text">
+          Oito canções, algumas lembranças e tudo aquilo que às vezes
+          é mais fácil sentir do que dizer. Preparada para descobrir
+          o que existe entre as músicas?
+        </p>
+
+        <button class="primary-button" id="startButton">
+          Começar nossa história <span>→</span>
+        </button>
+
+        <p class="tiny-note">
+          feito com carinho, faixa por faixa ♡
+        </p>
+
+      </div>
+
+      <div class="hero-art">
+
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+
+        <div class="record">
+          <div class="record-label">
+            <span>♫</span>
+            <small>lado A</small>
+          </div>
+        </div>
+
+        <div class="record-sticker">
+          com carinho <span>♡</span>
+        </div>
+
+        <div class="floating-note note-one">♪</div>
+        <div class="floating-note note-two">✦</div>
+
+      </div>
+
+    </section>
+
+    <!-- TELA DO JOGO -->
+
+    <section class="game-screen hidden" id="gameScreen">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            FAIXA <span id="trackNumber">01</span> / 08
+          </span>
+
+          <h2>Vamos ouvir essa história?</h2>
+        </div>
+
+        <span class="little-heart">♡</span>
+
+      </div>
+
+      <div class="game-grid">
+
+        <aside class="playlist-panel">
+
+          <div class="playlist-cover">
+            <span>♫</span>
+            <small>PLAYLIST ESPECIAL</small>
+            <strong>músicas<br>entre nós</strong>
+            <i>8 faixas • infinitas lembranças</i>
+          </div>
+
+          <div class="playlist-list" id="playlistList"></div>
+
+        </aside>
+
+        <section class="question-panel">
+
+          <div class="question-top">
+
+            <span class="pill" id="questionPill">
+              DESAFIO MUSICAL
+            </span>
+
+            <span class="step-dots" id="stepDots">
+              ● ○ ○
+            </span>
+
+          </div>
+
+          <div id="challengeArea"></div>
+
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+
+          <div class="panel-footer">
+            <span>não existe resposta errada quando é de coração ♡</span>
+            <span id="scoreLabel">0 pontos</span>
+          </div>
+
+        </section>
+
+      </div>
+
+    </section>
+
+    <!-- TELA FINAL -->
+
+    <section class="final-screen hidden" id="finalScreen">
+
+      <div class="final-confetti">
+        ✦　♡　♫　✧　♡
+      </div>
+
+      <span class="eyebrow">
+        FIM DA PLAYLIST • COMEÇO DE ALGO BONITO
+      </span>
+
+      <h2>
+        Algumas músicas<br>
+        <em>ficam com a gente.</em>
+      </h2>
+
+      <p>
+        Você chegou ao fim das oito faixas. Talvez algumas respostas
+        ainda estejam guardadas, mas agora existe mais uma lembrança
+        para essa playlist.
+      </p>
+
+      <div class="final-card">
+
+        <span>♫</span>
+
+        <div>
+          <small>FAIXA EXTRA</small>
+          <strong>O que ainda não foi dito</strong>
+          <p>Se essa história tivesse uma próxima música, qual seria?</p>
+        </div>
+
+      </div>
+
+      <textarea
+        id="finalAnswer"
+        placeholder="Escreva aqui a música que escolheria e por quê..."
+      ></textarea>
+
+      <button class="primary-button" id="saveFinalButton">
+        Guardar essa lembrança ♡
+      </button>
+
+      <p class="saved-message" id="savedMessage"></p>
+
+      <button class="text-button" id="replayButton">
+        ↻ ouvir a playlist de novo
+      </button>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <span>feito de música e pequenos detalhes</span>
+    <span>♡</span>
+  </footer>
+
+  <!-- JANELA DE LEMBRANÇA -->
+
+  <div class="modal hidden" id="memoryModal" role="dialog" aria-modal="true">
+
+    <div class="modal-card">
+
+      <button class="modal-close" id="closeModal">×</button>
+
+      <span class="modal-icon">♫</span>
+
+      <span class="eyebrow">
+        UMA LEMBRANÇA DESBLOQUEADA
+      </span>
+
+      <h2 id="modalTitle">
+        Essa música tem algo especial.
+      </h2>
+
+      <p id="modalText"></p>
+
+      <div class="memory-prompt">
+
+        <label for="memoryInput">
+          Que lembrança ou mensagem essa música traz?
+        </label>
+
+        <textarea
+          id="memoryInput"
+          placeholder="Escreva uma lembrança, uma dedicatória ou o que ela significa..."
+        ></textarea>
+
+      </div>
+
+      <button class="primary-button" id="continueButton">
+        Guardar e continuar <span>→</span>
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="jogo.js"></script>
+
+</body>
+</html>
